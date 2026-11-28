@@ -34,16 +34,16 @@ spec:
               value: http://paperless:8000
             - name: PAPERLESS_PUBLIC_URL
               value: https://paperless.dariomazza.net
-            # LM Studio on the workstation, OpenAI-compatible API
+            # Unsloth Studio on the workstation; OPENAI_API_KEY comes from the secret
             - name: LLM_PROVIDER
               value: openai
             - name: OPENAI_BASE_URL
-              value: http://192.168.1.38:1234/v1
-            # Not a secret: LM Studio ignores it
-            - name: OPENAI_API_KEY
-              value: lm-studio
+              value: http://192.168.1.38:8888/v1
             - name: LLM_MODEL
-              value: qwen3.6-35b-a3b-mtp
+              value: unsloth/Inkling-2-Mini-GGUF
+            # Model runs with a 25k context; leave room for the reasoning
+            - name: TOKEN_LIMIT
+              value: "18000"
             # Prompts stay in English, output in Italian
             - name: LLM_LANGUAGE
               value: Italian
@@ -51,7 +51,7 @@ spec:
             - name: VISION_LLM_PROVIDER
               value: openai
             - name: VISION_LLM_MODEL
-              value: qwen3.6-35b-a3b-mtp
+              value: unsloth/Inkling-2-Mini-GGUF
             - name: PRESERVE_EXISTING_METADATA
               value: "true"
           envFrom:

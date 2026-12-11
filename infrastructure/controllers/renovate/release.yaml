@@ -38,7 +38,7 @@ spec:
       config: |
         {
           "platform": "github",
-          "repositories": ["xdaryamo/homelab", "xDaryamo/private-homelab"],
+          "repositories": ["xDaryamo/homelab", "xDaryamo/private-homelab"],
           "autodiscover": false
         }
     envFrom:

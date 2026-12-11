@@ -19,7 +19,7 @@ spec:
     spec:
       initContainers:
         - name: media
-          image: alpine/git:2.54.0
+          image: alpine/git:v2.56.1
           command: ["/bin/sh", "-c"]
           args:
             - |

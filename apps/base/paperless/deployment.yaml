@@ -96,7 +96,7 @@ spec:
             limits:
               memory: 1Gi
         - name: gotenberg
-          image: docker.io/gotenberg/gotenberg:8.38
+          image: docker.io/gotenberg/gotenberg:8.40
           # Chromium route converts .eml: block JS and remote content
           args:
             - gotenberg

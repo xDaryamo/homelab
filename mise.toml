@@ -6,7 +6,7 @@ kubectl = "latest"
 helm = "latest"
 k9s = "latest"
 kustomize = "latest"
-flux2 = "2.9.6"
+flux2 = "2.10.2"
 
 age = "latest"
 yq = "latest"

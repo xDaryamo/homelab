@@ -31,7 +31,7 @@ spec:
       initContainers:
         # Seeds once: Hermes rewrites its own config.
         - name: seed-config
-          image: nousresearch/hermes-agent:v0.22.5
+          image: nousresearch/hermes-agent:v0.23.6
           command:
             - sh
             - -c
@@ -46,7 +46,7 @@ spec:
               readOnly: true
       containers:
         - name: hermes
-          image: nousresearch/hermes-agent:v0.22.5
+          image: nousresearch/hermes-agent:v0.23.6
           args:
             - gateway
             - run

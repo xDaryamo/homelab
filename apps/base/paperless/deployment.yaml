@@ -82,7 +82,7 @@ spec:
               memory: 2Gi
               ephemeral-storage: 10Gi
         - name: redis
-          image: redis:8.10
+          image: redis:8.12
           args: ["--save", "", "--appendonly", "no"]
           securityContext:
             allowPrivilegeEscalation: false

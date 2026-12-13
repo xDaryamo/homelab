@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: jdx/mise-action@v2
+      - uses: jdx/mise-action@v5
         with:
           # Unpinned, mise-action installs whatever https://mise.jdx.dev/VERSION returns.
           # That endpoint can point at a release whose assets are not published yet, and

@@ -8,14 +8,14 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: jdx/mise-action@v5
         with:
           # Unpinned, mise-action installs whatever https://mise.jdx.dev/VERSION returns.
           # That endpoint can point at a release whose assets are not published yet, and
           # the download 404s on every open PR at once until upstream catches up.
-          version: 2026.9.2
+          version: 2026.12.7
           # Only kustomize is needed here; the full mise.toml pulls neovim, azure, terraform...
           install_args: kustomize
 

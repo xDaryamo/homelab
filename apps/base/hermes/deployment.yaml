@@ -53,8 +53,6 @@ spec:
           env:
             - name: TZ
               value: Europe/Rome
-            - name: HERMES_DASHBOARD
-              value: "1"
           envFrom:
             - secretRef:
                 name: hermes-dashboard

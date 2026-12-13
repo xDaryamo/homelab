@@ -28,6 +28,9 @@ spec:
           env:
             - name: PAPERLESS_URL
               value: https://paperless.dariomazza.net
+            # paperless-gpt calls the Service name
+            - name: PAPERLESS_ALLOWED_HOSTS
+              value: paperless
             - name: PAPERLESS_REDIS
               value: redis://localhost:6379
             - name: PAPERLESS_TIME_ZONE
@@ -54,6 +57,10 @@ spec:
             httpGet:
               path: /
               port: 8000
+              # 3.6 rejects the pod IP as Host
+              httpHeaders:
+                - name: Host
+                  value: paperless.dariomazza.net
             periodSeconds: 10
             failureThreshold: 30
           volumeMounts:

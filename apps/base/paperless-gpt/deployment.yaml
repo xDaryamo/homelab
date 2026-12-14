@@ -57,6 +57,9 @@ spec:
               value: openai
             - name: VISION_LLM_MODEL
               value: chatgpt/gpt-6-luna
+            # The tag prompt asks to reuse synonyms before creating
+            - name: CREATE_NEW_TAGS
+              value: "true"
             - name: PRESERVE_EXISTING_METADATA
               value: "true"
           envFrom:

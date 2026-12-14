@@ -1,0 +1,61 @@
+# Tags created by paperless-gpt belong to the admin token user, invisible to the others.
+# This shares every tag that user owns: admin keeps no private tags on purpose.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: paperless-tag-owner
+spec:
+  schedule: "*/10 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          automountServiceAccountToken: false
+          enableServiceLinks: false
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: tag-owner
+              image: python:3.14-alpine
+              command: ["python", "-c"]
+              args:
+                - |
+                  import json, os, sys, urllib.error, urllib.request as u
+                  def api(path, data=None, method="GET"):
+                      headers = {"Authorization": "Token " + os.environ["PAPERLESS_API_TOKEN"], "Content-Type": "application/json"}
+                      body = None if data is None else json.dumps(data).encode()
+                      return json.load(u.urlopen(u.Request("http://paperless:8000/api/" + path, body, headers, method=method), timeout=30))
+                  me = api("ui_settings/")["user"]["id"]
+                  failed = 0
+                  for tag in api("tags/?page_size=1000")["results"]:
+                      if tag["owner"] == me:
+                          try:
+                              api(f"tags/{tag['id']}/", {"owner": None}, "PATCH")
+                              print("shared:", tag["name"])
+                          except urllib.error.HTTPError as e:
+                              # e.g. a shared tag with the same name already exists
+                              print("failed:", tag["name"], e.code)
+                              failed = 1
+                  sys.exit(failed)
+              env:
+                - name: PAPERLESS_API_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: paperless-gpt
+                      key: PAPERLESS_API_TOKEN
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 10m
+                  memory: 32Mi
+                limits:
+                  memory: 64Mi

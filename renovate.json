@@ -80,6 +80,12 @@
       "automerge": false
     },
     {
+      "description": "LiteLLM holds the ChatGPT login: wait 7 days, never automerge",
+      "matchPackageNames": ["ghcr.io/berriai/litellm"],
+      "minimumReleaseAge": "7 days",
+      "automerge": false
+    },
+    {
       "description": "Staging files",
       "matchFileNames": ["**/staging/**"],
       "additionalBranchPrefix": "staging-",

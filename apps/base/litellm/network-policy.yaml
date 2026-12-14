@@ -1,0 +1,17 @@
+# The proxy holds the ChatGPT login: only paperless-gpt may call it
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: litellm
+spec:
+  podSelector:
+    matchLabels:
+      app: litellm
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: paperless-gpt
+      ports:
+        - port: 4000

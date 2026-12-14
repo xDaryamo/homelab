@@ -12,3 +12,4 @@ resources:
   - hermes
   - paperless
   - paperless-gpt
+  - litellm

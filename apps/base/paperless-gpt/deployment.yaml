@@ -60,6 +60,9 @@ spec:
             # The tag prompt asks to reuse synonyms before creating
             - name: CREATE_NEW_TAGS
               value: "true"
+            # Empty: no "done" tag on processed documents
+            - name: AUTO_TAG_COMPLETE
+              value: ""
             - name: PRESERVE_EXISTING_METADATA
               value: "true"
           envFrom:

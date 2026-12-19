@@ -14,7 +14,7 @@ spec:
         kind: HelmRepository
         name: renovate
         namespace: renovate
-      version: 47.35.1
+      version: 47.38.9
 
   install:
     crds: CreateReplace
@@ -31,7 +31,7 @@ spec:
   values:
     image:
       # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
-      tag: 45.39.2
+      tag: 45.43.9
     cronjob:
       schedule: "@hourly"
     renovate:

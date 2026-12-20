@@ -5,7 +5,8 @@
     "context": ".."
   },
   "containerEnv": {
-    "TERM": "xterm-256color"
+    "TERM": "xterm-256color",
+    "MISE_TRUSTED_CONFIG_PATHS": "/workspaces/homelab"
   },
   "postCreateCommand": "bash .devcontainer/scripts/setup.sh",
   "remoteUser": "vscode",

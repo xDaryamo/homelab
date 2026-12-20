@@ -70,7 +70,8 @@
   vars:
     k3s_become: true
 
-    k3s_release_version: "v1.34.2+k3s1"
+    # Upgrade a worker with --limit k8s-cp,<worker>: alone, the role turns it into a server.
+    k3s_release_version: "v1.34.13+k3s1"
 
     k3s_registration_address: "192.168.1.24"
 

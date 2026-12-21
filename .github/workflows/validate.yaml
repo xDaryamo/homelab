@@ -15,7 +15,7 @@ jobs:
           # Unpinned, mise-action installs whatever https://mise.jdx.dev/VERSION returns.
           # That endpoint can point at a release whose assets are not published yet, and
           # the download 404s on every open PR at once until upstream catches up.
-          version: 2026.12.14
+          version: 2026.12.15
           # Only kustomize is needed here; the full mise.toml pulls neovim, azure, terraform...
           install_args: kustomize
 

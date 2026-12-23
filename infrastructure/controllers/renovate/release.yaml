@@ -31,7 +31,7 @@ spec:
   values:
     image:
       # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
-      tag: 45.49.9
+      tag: 45.49.11
     cronjob:
       schedule: "@hourly"
     renovate:

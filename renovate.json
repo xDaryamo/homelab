@@ -74,10 +74,9 @@
       "groupName": "opengym"
     },
     {
-      "description": "Hermes Agent: wait 7 days, never automerge",
+      "description": "Hermes Agent: wait 7 days",
       "matchPackageNames": ["nousresearch/hermes-agent"],
-      "minimumReleaseAge": "7 days",
-      "automerge": false
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "LiteLLM holds the ChatGPT login: wait 7 days, never automerge",

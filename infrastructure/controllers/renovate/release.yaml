@@ -14,7 +14,7 @@ spec:
         kind: HelmRepository
         name: renovate
         namespace: renovate
-      version: 47.46.0
+      version: 47.46.1
 
   install:
     crds: CreateReplace

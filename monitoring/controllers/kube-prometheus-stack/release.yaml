@@ -12,7 +12,7 @@ spec:
         kind: HelmRepository
         name: prometheus-community
         namespace: monitoring
-      version: "96.14.2"
+      version: "97.3.1"
   install:
     crds: CreateReplace
     remediation:
